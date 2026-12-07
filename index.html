@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Graduation Invitation</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+  <!-- Canvas Confetti Library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --bg-primary: #f8fafc;      /* Soft crisp white background */
+      --card-white: #ffffff;      /* Pure white card surface */
+      --black-support: #0f0f0f;   /* Rich black for primary text & borders */
+      --gold-accent: #c59b27;     /* Classic metallic gold */
+      --gold-light: #fef9e7;      /* Very soft gold tint for subtle boxes */
+      --text-muted: #4b5563;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-primary);
+      background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+      background-size: 20px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+      perspective: 1500px;
+      padding: 20px;
+    }
+
+    .instruction {
+      color: var(--black-support);
+      margin-bottom: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+
+    .card-container {
+      width: 390px;
+      max-width: 100%;
+      height: 590px;
+      position: relative;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .card-container.open {
+      transform: rotateY(-180deg);
+    }
+
+    .card-front, .card-inside {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 16px;
+      backface-visibility: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+      background: var(--card-white);
+    }
+
+    /* Front of Card: White Primary, Black & Gold Frame */
+    .card-front {
+      border: 3px solid var(--black-support);
+      outline: 2px solid var(--gold-accent);
+      outline-offset: -10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 35px;
+      color: var(--black-support);
+    }
+
+    .cap-icon {
+      font-size: 4rem;
+      margin-bottom: 15px;
+    }
+
+    .card-front h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.85rem;
+      color: var(--black-support);
+      margin-bottom: 8px;
+      letter-spacing: 2px;
+    }
+
+    .card-front .subtitle {
+      font-size: 0.95rem;
+      color: var(--gold-accent);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .tap-hint {
+      margin-top: 35px;
+      padding: 10px 22px;
+      background: var(--black-support);
+      border: 1.5px solid var(--gold-accent);
+      border-radius: 25px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #ffffff;
+      letter-spacing: 0.5px;
+    }
+
+    /* Inside of Card: Clean White with Black & Gold Accents */
+    .card-inside {
+      color: var(--black-support);
+      transform: rotateY(180deg);
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      border: 3px solid var(--gold-accent);
+      outline: 1.5px solid var(--black-support);
+      outline-offset: -8px;
+    }
+
+    .card-inside h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.45rem;
+      color: var(--gold-accent);
+      margin-bottom: 4px;
+      letter-spacing: 1px;
+    }
+
+    .card-inside .intro-text {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .card-inside .graduate-name {
+      font-family: 'Cinzel', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--black-support);
+      margin: 8px 0 4px 0;
+    }
+
+    .card-inside .degree {
+      font-size: 0.85rem;
+      color: var(--gold-accent);
+      font-weight: 600;
+    }
+
+    .gift-quote {
+      font-style: italic;
+      font-size: 0.78rem;
+      color: var(--black-support);
+      margin: 10px 0 6px 0;
+      padding: 8px 12px;
+      border-left: 3px solid var(--gold-accent);
+      background: var(--gold-light);
+      border-radius: 0 8px 8px 0;
+      text-align: left;
+      line-height: 1.4;
+    }
+
+    .details-box {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      padding: 12px;
+      border-radius: 8px;
+      margin: 6px 0;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      text-align: left;
+    }
+
+    .details-box p {
+      margin-bottom: 4px;
+    }
+
+    .details-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .details-box strong {
+      color: var(--black-support);
+    }
+
+    .rsvp-btn {
+      background: var(--black-support);
+      color: #ffffff;
+      border: 1.5px solid var(--gold-accent);
+      padding: 11px 22px;
+      border-radius: 25px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .rsvp-btn:hover {
+      background: var(--gold-accent);
+      color: var(--black-support);
+      transform: scale(1.03);
+    }
+
+    /* Modal Styling */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(15, 15, 15, 0.75);
+      justify-content: center;
+      align-items: center;
+      z-index: 100;
+    }
+
+    .modal-content {
+      background: var(--card-white);
+      border: 2px solid var(--gold-accent);
+      padding: 25px;
+      border-radius: 12px;
+      width: 310px;
+      text-align: center;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .modal-content h3 {
+      font-family: 'Cinzel', serif;
+      color: var(--black-support);
+    }
+
+    .modal-content input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .modal-content input:focus {
+      outline: none;
+      border-color: var(--gold-accent);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="instruction">Click the invitation to open</div>
+
+  <!-- Interactive 3D Card -->
+  <div class="card-container" id="card" onclick="toggleCard()">
+    <!-- Front Side -->
+    <div class="card-front">
+      <div class="cap-icon">🎓</div>
+      <h2>YOU'VE BEEN SERVED!</h2>
+      <p class="subtitle">AN INVITATION</p>
+      <div class="tap-hint">Tap to Open</div>
+    </div>
+
+    <!-- Inside Side -->
+    <div class="card-inside">
+      <div>
+        <h1>Class of 2026</h1>
+        <p class="intro-text">Please join us in celebrating</p>
+        <div class="graduate-name">Wakili Omache Deborah</div>
+        <div class="degree">Bachelor of Law (LLB)</div>
+      </div>
+
+      <!-- Gift Encouragement Quote -->
+      <div class="gift-quote">
+        🎁 <em>"Your presence is our greatest gift, but if you wish to honor the graduate, cards and gifts are warmly welcomed!"</em>
+      </div>
+
+      <!-- Event Details -->
+      <div class="details-box">
+        <p><strong>📅 Date:</strong> Friday, 18th December, 2026</p>
+        <p><strong>⏰ Time:</strong> 2:00 PM EAT</p>
+        <p><strong>📍 Venue:</strong> Sierra Court (Right opposite Grand Winston), Kiamunyi Area, Nakuru County</p>
+        <p><strong>⏳ Kindly RSVP by:</strong> 12th December, 2026</p>
+      </div>
+
+      <button class="rsvp-btn" onclick="openModal(event)">RSVP Now</button>
+    </div>
+  </div>
+
+  <!-- RSVP Modal Popup -->
+  <div class="modal" id="rsvpModal">
+    <div class="modal-content">
+      <h3>RSVP</h3>
+      <p style="font-size: 0.85rem; color: #4b5563; margin-top: 5px;">We look forward to celebrating with you!</p>
+      <form id="rsvpForm" onsubmit="submitRSVP(event)">
+        <input type="text" id="guestName" placeholder="Your Full Name" required />
+        <input type="number" id="guestCount" placeholder="Number of Guests" min="1" max="5" required />
+        <button type="submit" id="submitBtn" class="rsvp-btn" style="width: 100%; margin-top: 10px;">Send RSVP</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    let isOpen = false;
+
+    function toggleCard() {
+      const card = document.getElementById('card');
+      card.classList.toggle('open');
+      isOpen = !isOpen;
+
+      if (isOpen) {
+        setTimeout(() => {
+          confetti({
+            particleCount: 100,
+            spread: 70,
+            colors: ['#c59b27', '#0f0f0f', '#fbbf24'], // Gold and black confetti
+            origin: { y: 0.6 }
+          });
+        }, 400);
+      }
+    }
+
+    function openModal(e) {
+      e.stopPropagation();
+      document.getElementById('rsvpModal').style.display = 'flex';
+    }
+
+    // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BETWEEN THE QUOTES BELOW:
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzViibFOAY_grLob10IYZzwq_vuLhAGiTKd65XEFjp3XuDlkrcljpY4gy99SNUg6E8S/exec';
+
+    async function submitRSVP(e) {
+      e.preventDefault();
+
+      const submitBtn = document.getElementById('submitBtn');
+      submitBtn.innerText = 'Sending...';
+      submitBtn.disabled = true;
+
+      const data = {
+        name: document.getElementById('guestName').value,
+        guests: document.getElementById('guestCount').value
+      };
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(data)
+        });
+
+        alert('Thank you! Your RSVP has been saved.');
+        document.getElementById('rsvpModal').style.display = 'none';
+        document.getElementById('rsvpForm').reset();
+      } catch (error) {
+        alert('Something went wrong. Please try again.');
+        console.error('Error:', error);
+      } finally {
+        submitBtn.innerText = 'Send RSVP';
+        submitBtn.disabled = false;
+      }
+    }
+
+    // Close modal when clicking outside
+    window.onclick = function(event) {
+      const modal = document.getElementById('rsvpModal');
+      if (event.target === modal) {
+        modal.style.display = 'none';
+      }
+    };
+  </script>
+
+</body>
+</html>
